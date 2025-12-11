@@ -21,6 +21,17 @@ parameters:
       zh_Hans: 必填，用于限定删除范围的用户标识符。
     llm_description: Required user identifier for scoping the deletion.
     form: llm
+  - name: app_id
+    type: string
+    required: false
+    label:
+      en_US: App ID
+      zh_Hans: 应用ID
+    human_description:
+      en_US: Optional application identifier for namespace isolation. If provided, it will be used as agent_id to ensure deletion is isolated by app. Takes priority over agent_id if both are provided.
+      zh_Hans: 可选的应用标识符，用于命名空间隔离。如果提供，将作为 agent_id 使用以确保删除操作按应用隔离。如果同时提供了 app_id 和 agent_id，app_id 优先。
+    llm_description: Optional application identifier for namespace isolation. If provided, it will be used as agent_id to ensure deletion is isolated by app. Takes priority over agent_id if both are provided.
+    form: llm
   - name: agent_id
     type: string
     required: false
@@ -28,9 +39,9 @@ parameters:
       en_US: Agent ID
       zh_Hans: 代理ID
     human_description:
-      en_US: Optional agent identifier. Only provide if you need to delete memories for a specific agent. Leave empty otherwise.
-      zh_Hans: 可选的代理标识符。仅在需要删除特定代理的记忆时提供。否则留空。
-    llm_description: Optional agent identifier. Only provide if deleting memories for a specific agent. Leave empty otherwise.
+      en_US: Optional agent identifier. Only provide if you need to delete memories for a specific agent and app_id is not provided. Leave empty otherwise.
+      zh_Hans: 可选的代理标识符。仅在需要删除特定代理的记忆且未提供 app_id 时使用。否则留空。
+    llm_description: Optional agent identifier. Only provide if deleting memories for a specific agent and app_id is not provided. Leave empty otherwise.
     form: llm
   - name: run_id
     type: string

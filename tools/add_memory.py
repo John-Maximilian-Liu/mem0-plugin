@@ -49,11 +49,12 @@ class AddMemoryTool(Tool):
             messages.append({"role": "assistant", "content": assistant_text})
 
         # Build payload (only include optional fields if provided)
+        # Map app_id to agent_id for namespace isolation: app_id takes priority if both are provided
         payload: dict[str, Any] = {"messages": messages, "user_id": user_id}
-        if agent_id:
-            payload["agent_id"] = agent_id
-        if app_id:
-            payload["app_id"] = app_id
+        # Use app_id as agent_id for isolation if app_id is provided, otherwise use agent_id
+        effective_agent_id = app_id if app_id else agent_id
+        if effective_agent_id:
+            payload["agent_id"] = effective_agent_id
         if run_id:
             payload["run_id"] = run_id
         if metadata:

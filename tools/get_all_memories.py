@@ -35,9 +35,14 @@ class GetAllMemoriesTool(Tool):
             return
 
         # Build params
+        # Map app_id to agent_id for namespace isolation: app_id takes priority if both are provided
         params: dict[str, Any] = {"user_id": user_id}
-        if tool_parameters.get("agent_id"):
-            params["agent_id"] = tool_parameters["agent_id"]
+        agent_id = tool_parameters.get("agent_id")
+        app_id = tool_parameters.get("app_id")
+        # Use app_id as agent_id for isolation if app_id is provided, otherwise use agent_id
+        effective_agent_id = app_id if app_id else agent_id
+        if effective_agent_id:
+            params["agent_id"] = effective_agent_id
         if tool_parameters.get("run_id"):
             params["run_id"] = tool_parameters["run_id"]
         if tool_parameters.get("limit"):

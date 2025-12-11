@@ -62,10 +62,14 @@ class SearchMemoryTool(Tool):
                 yield self.create_text_message(f"Failed to search memory: {msg}")
                 return
         # Optional scoping fields
+        # Map app_id to agent_id for namespace isolation: app_id takes priority if both are provided
         agent_id = tool_parameters.get("agent_id")
+        app_id = tool_parameters.get("app_id")
         run_id = tool_parameters.get("run_id")
-        if agent_id:
-            payload["agent_id"] = agent_id
+        # Use app_id as agent_id for isolation if app_id is provided, otherwise use agent_id
+        effective_agent_id = app_id if app_id else agent_id
+        if effective_agent_id:
+            payload["agent_id"] = effective_agent_id
         if run_id:
             payload["run_id"] = run_id
 
